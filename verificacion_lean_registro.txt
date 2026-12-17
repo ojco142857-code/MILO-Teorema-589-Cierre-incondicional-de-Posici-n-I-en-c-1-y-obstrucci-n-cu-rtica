@@ -1,0 +1,12 @@
+=== COMPILACION EN SERIE: Teorema589CierrePosIMpMp.lean ===
+EXIT_CODE_PURO=0
+'CuadradosMagicos3x3.Nivel3.cierre_posI_mp_mp_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== COMPILACION EN SERIE: Teorema589CierrePosIMpMpVerificado.lean ===
+EXIT_CODE_VERIFICADO=0
+'CuadradosMagicos3x3.Nivel3.cierre_posI_mp_mp_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro37.Teorema589.refuerzo_Q_no_negativo_589' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro37.Teorema589.caracterizacion_no_estricta_589' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro37.Teorema589.certificado_brecha_cuartica_589' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Logro37.Teorema589.necesidad_cuatro_hipotesis_589' depends on axioms: [propext]
+'MILO.Logro37.Teorema589.teorema_maestro_589_posI_mp_mp_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_ACTIVOS: 0

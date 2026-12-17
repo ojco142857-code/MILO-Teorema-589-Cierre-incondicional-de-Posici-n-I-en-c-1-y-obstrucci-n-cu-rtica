@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#589 de MILO (\texttt{cierre\_posI\_mp\_mp\_c1})}\\[4pt]
+\large Cierre de Posici\'on~I $(-1, +1)$ en $c = 1$: obstrucci\'on cu\'artica $Q^4 < Q^2$, refuerzo \'optimo a $0 \le Q$, clasificaci\'on no estricta, brecha $23$ e independencia de las cuatro hip\'otesis}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y verificada en aritm\'etica exacta y formalizada en Lean~4.36.0 + Mathlib del \textbf{Teorema \#589} del \'Indice Maestro de MILO (\texttt{CuadradosMagicos3x3.\allowbreak Nivel3.cierre\_posI\_mp\_mp\_c1}), perteneciente al programa sobre el cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, primitividad) dentro de la rama de centros triprimos $N_3$ ($\omega(E) = 3$).
+
+\medskip
+\noindent\textbf{Enunciado completo.}
+Sean $F, Q, W \in \mathbb{Z}$ enteros cualesquiera. Entonces:
+\begin{enumerate}
+\item (\textbf{Teorema \#589}, \texttt{cierre\_posI\_mp\_mp\_c1}) Las cuatro desigualdades $F < Q$, $Q^2 < W$, $W^2 < FQ$ y $1 < Q$ son incompatibles (\texttt{False}).
+\item (\textbf{Motores estructurales}) Se demuestran sin omisiones:
+\begin{enumerate}
+\item[(i)] el refuerzo \'optimo del umbral a $0 \le Q$ (descartando tambi\'en $Q = 0$ y $Q = 1$);
+\item[(ii)] la clasificaci\'on exacta de todas las soluciones enteras del sistema no estricto $F \le Q$, $Q^2 \le W$, $W^2 \le FQ$, $0 \le Q$: $(Q = 0 \land W = 0)$ o $(Q = 1 \land F = 1 \land W = 1)$;
+\item[(iii)] el certificado polin\'omico de brecha cu\'artica $Q^4 - Q^2 = Q^2(Q-1)(Q+1) \ge 12$ ($Q \ge 2$) y la brecha estricta $W^2 - FQ \ge Q^4 + Q^2 + Q + 1 \ge 23$ (alcanzada en $(1, 2, 5)$); y
+\item[(iv)] cuatro testigos enteros m\'inimos probando la independencia estricta de cada una de las cuatro hip\'otesis: $(-10, -1, 2)$, $(13, 2, 5)$, $(2, 3, 2)$ y $(1, 2, 5)$.
+\end{enumerate}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este logro cierra incondicionalmente la rama Posici\'on~I $(-1, +1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ del r\'egimen $c = 1$ en la Secci\'on~8.10. Quedan fuera de su alcance individual las dem\'as combinaciones de signos de Posici\'on~I, los reg\'imenes $c \ge 2$, el cierre global de $N_3$ y el problema $9/9$ general con $\omega(E) \ge 4$.
+
+\section*{Paso 1. Demostraci\'on directa del Teorema \#589 (\texttt{cierre\_posI\_mp\_mp\_c1})}
+
+Supongamos que existen enteros $F, Q, W \in \mathbb{Z}$ satisfaciendo simult\'aneamente:
+\[
+F < Q,\qquad Q^2 < W,\qquad W^2 < F \cdot Q,\qquad 1 < Q.
+\]
+Procedemos encadenando desigualdades estrictas sobre enteros positivos:
+\begin{enumerate}
+\item De $1 < Q$ se sigue inmediatamente $0 < Q$ y, por positividad del producto, $0 < Q \cdot Q = Q^2$.
+\item De $0 < Q^2$ y $Q^2 < W$ se deduce $0 < W$. Multiplicando $Q^2 < W$ a izquierda por $Q^2 > 0$ y a derecha por $W > 0$ resulta
+\[
+Q^4 = Q^2 \cdot Q^2 < Q^2 \cdot W < W \cdot W = W^2.
+\]
+\item Multiplicando $F < Q$ a derecha por $Q > 0$ resulta $F \cdot Q < Q \cdot Q = Q^2$.
+\item Encadenando $Q^4 < W^2$, la hip\'otesis $W^2 < F \cdot Q$ y $F \cdot Q < Q^2$, obtenemos
+\[
+Q^4 < Q^2.
+\]
+\item Por otro lado, multiplicando $1 < Q$ por $Q > 0$ da $Q < Q^2$, de donde $1 < Q < Q^2$; multiplicando $1 < Q^2$ por $Q^2 > 0$ resulta
+\[
+Q^2 = Q^2 \cdot 1 < Q^2 \cdot Q^2 = Q^4.
+\]
+\end{enumerate}
+Las desigualdades $Q^4 < Q^2$ y $Q^2 < Q^4$ se contradicen mutuamente, completando la demostraci\'on del \textbf{Teorema \#589}.
+
+\section*{Paso 2. Refuerzo \'optimo del umbral: de $1 < Q$ a $0 \le Q$}
+
+Demostramos ahora que el Teorema~\#589 sigue siendo v\'alido bajo la hip\'otesis debilitada $0 \le Q$ (eliminando la necesidad de $1 < Q$):
+\begin{itemize}
+\item \textbf{Caso $1 < Q$:} se aplica directamente el Paso~1 (\texttt{cierre\_posI\_mp\_mp\_c1}).
+\item \textbf{Caso $Q = 0$:} la hip\'otesis $W^2 < F \cdot Q$ se convierte en $W^2 < 0$, lo cual contradice $0 \le W^2$ (v\'alido para todo $W \in \mathbb{Z}$).
+\item \textbf{Caso $Q = 1$:} de $F < 1$ resulta $F \le 0$, y de $W^2 < F \cdot 1 = F$ se deduce $W^2 < 0$, nuevamente en contradicci\'on con $0 \le W^2$.
+\end{itemize}
+En el Paso~5 se exhibe el testigo exacto $(-10, -1, 2)$ con $Q = -1$, lo que certifica que $0 \le Q$ es el umbral entero m\'as d\'ebil posible.
+
+\section*{Paso 3. Clasificaci\'on completa del sistema no estricto con $0 \le Q$}
+
+Supongamos ahora las desigualdades no estrictas $F \le Q$, $Q^2 \le W$, $W^2 \le FQ$ con $0 \le Q$:
+\begin{enumerate}
+\item \textbf{Caso $1 < Q$:} repitiendo exactamente el encadenamiento del Paso~1 con $\le$ obtenemos $Q^4 \le W^2 \le FQ \le Q^2$, en contradicci\'on con la desigualdad estricta $Q^2 < Q^4$ (que s\'olo depende de $1 < Q$). Luego $1 < Q$ es imposible incluso con desigualdades no estrictas.
+\item \textbf{Caso $Q = 0$:} tenemos $W^2 \le F \cdot 0 = 0$; junto con $0 \le W^2$ resulta $W^2 = 0$, luego $W \cdot W = 0$, y al ser $\mathbb{Z}$ dominio de integridad se deduce $W = 0$ (con $F \le 0$ arbitrario).
+\item \textbf{Caso $Q = 1$:} de $1^2 \le W$ resulta $1 \le W$, de donde $W = 1 \cdot W \le W \cdot W = W^2$; encadenando $1 \le W \le W^2 \le F \cdot 1 = F \le 1$ se fuerzan simult\'aneamente todas las igualdades: $F = 1$ y $W = 1$.
+\end{enumerate}
+Por tanto, $(Q = 0 \land W = 0) \lor (Q = 1 \land F = 1 \land W = 1)$.
+
+\section*{Paso 4. Certificado polin\'omico de brecha cu\'artica y cota m\'inima $23$}
+
+Para todo $Q \in \mathbb{Z}$ vale la factorizaci\'on exacta
+\[
+Q^4 - Q^2 = Q^2(Q - 1)(Q + 1).
+\]
+Si $Q \ge 2$, entonces $Q^2 \ge 4$, $Q - 1 \ge 1$ y $Q + 1 \ge 3$, por lo que $Q^4 - Q^2 \ge 4 \cdot 1 \cdot 3 = 12$ (con igualdad en $Q = 2$).
+
+M\'as fuertemente, supongamos $F < Q$, $Q^2 < W$ y $1 < Q$ en $\mathbb{Z}$. Por integridad se tiene $F \le Q - 1$, $W \ge Q^2 + 1$ y $Q \ge 2$. De $Q^2 + 1 > 0$ y $W \ge Q^2 + 1$ resulta $W^2 \ge (Q^2 + 1)^2$, y de $Q > 0$ y $F \le Q - 1$ resulta $FQ \le (Q - 1)Q$. Restando ambas cotas y desarrollando algebraicamente:
+\[
+W^2 - F \cdot Q \ge (Q^2 + 1)^2 - (Q - 1)Q = (Q^4 + 2Q^2 + 1) - (Q^2 - Q) = Q^4 + Q^2 + Q + 1.
+\]
+Como $Q \ge 2$ implica $Q^2 \ge 4$ y $Q^4 \ge 16$, concluimos
+\[
+W^2 - F \cdot Q \ge 16 + 4 + 2 + 1 = 23.
+\]
+Esta cota cuantifica exactamente cu\'an lejos est\'a el sistema de poder satisfacerse en $\mathbb{Z}$: la brecha nunca baja de $23$ (y alcanza exactamente $23$ en $(F, Q, W) = (1, 2, 5)$). La tabla siguiente recopila los valores extremos exactos para $2 \le Q \le 7$, todos verificados en aritm\'etica exacta:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$Q$ & $F_{\max} = Q - 1$ & $W_{\min} = Q^2 + 1$ & $Q^4 - Q^2$ & $Q^4 + Q^2 + Q + 1$ & $W_{\min}^2 - F_{\max} Q$ \\
+\hline
+$2$ & $1$ & $5$ & $12$ & $23$ & $25 - 2 = 23$ \\
+$3$ & $2$ & $10$ & $72$ & $94$ & $100 - 6 = 94$ \\
+$4$ & $3$ & $17$ & $240$ & $277$ & $289 - 12 = 277$ \\
+$5$ & $4$ & $26$ & $600$ & $656$ & $676 - 20 = 656$ \\
+$6$ & $5$ & $37$ & $1260$ & $1339$ & $1369 - 30 = 1339$ \\
+$7$ & $6$ & $50$ & $2352$ & $2458$ & $2500 - 42 = 2458$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Paso 5. Independencia estricta de las cuatro hip\'otesis (4 testigos m\'inimos)}
+
+Comprobamos que al suprimir cualquiera de las cuatro hip\'otesis del Teorema~\#589 el sistema residual admite soluci\'on entera exacta:
+\begin{enumerate}
+\item \textbf{Sin $1 < Q$ (y sin $0 \le Q$):} $(F, Q, W) = (-10, -1, 2)$ verifica $-10 < -1$, $(-1)^2 = 1 < 2$ y $2^2 = 4 < (-10)(-1) = 10$. (N\'otese que $F = -5$ ya bastar\'ia: $-5 < -1, 1 < 2, 4 < 5$; ambos prueban la satisfacibilidad en $Q = -1$.)
+\item \textbf{Sin $F < Q$:} $(F, Q, W) = (13, 2, 5)$ verifica $2^2 = 4 < 5$, $5^2 = 25 < 13 \cdot 2 = 26$ y $1 < 2$.
+\item \textbf{Sin $Q^2 < W$:} $(F, Q, W) = (2, 3, 2)$ verifica $2 < 3$, $2^2 = 4 < 2 \cdot 3 = 6$ y $1 < 3$.
+\item \textbf{Sin $W^2 < F Q$:} $(F, Q, W) = (1, 2, 5)$ verifica $1 < 2$, $2^2 = 4 < 5$ y $1 < 2$ (alcanzando adem\'as la brecha m\'inima $W^2 - FQ = 23$).
+\end{enumerate}
+
+\section*{Paso 6. Caracterizaci\'on de la regi\'on negativa $Q \le -1$ y frontera exacta en $Q = 0$}
+
+Para mostrar con total precisi\'on por qu\'e el refuerzo $0 \le Q$ del Paso~2 es \'optimo, analizamos la totalidad del semieje entero negativo $Q \le -1$. Fijemos cualquier $Q \le -1$ y pongamos $q = -Q \ge 1$. Las tres desigualdades principales se reescriben como:
+\[
+F < -q,\qquad q^2 < W,\qquad W^2 < (-F) q.
+\]
+Como $q \ge 1$, para cualquier entero $W \ge q^2 + 1$ la tercera desigualdad equivale a
+\[
+-F > \frac{W^2}{q}, \qquad\text{es decir,}\qquad F \le -\left\lfloor \frac{W^2}{q} \right\rfloor - 1.
+\]
+Adem\'as, como $W \ge q^2 + 1$, se cumple
+\[
+\frac{W^2}{q} \ge \frac{(q^2 + 1)^2}{q} = q^3 + 2q + \frac{1}{q} > q,
+\]
+por lo que toda elecci\'on $F \le -\lfloor W^2 / q \rfloor - 1$ satisface autom\'aticamente $F < -q = Q$. En particular, la familia expl\'icita $(F, Q, W) = (-(W^2 + 1), -q, W)$ produce infinitas soluciones enteras para cada $Q = -q \le -1$. La tabla siguiente recoge los representantes con $W$ m\'inimo y $F$ m\'aximo para $Q \in \{-1, -2, -3\}$:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$Q$ & $W_{\min} = Q^2 + 1$ & $F_{\max} = -\lfloor W_{\min}^2 / |Q| \rfloor - 1$ & $F_{\max} < Q$ & $W_{\min}^2$ & $F_{\max} \cdot Q$ \\
+\hline
+$-1$ & $2$ & $-5$ & $-5 < -1$ & $4$ & $5$ \\
+$-2$ & $5$ & $-13$ & $-13 < -2$ & $25$ & $26$ \\
+$-3$ & $10$ & $-34$ & $-34 < -3$ & $100$ & $102$ \\
+\hline
+\end{tabular}
+\end{center}
+
+As\'i queda completamente establecida la transici\'on de fase en $Q = 0$: para todo $Q \le -1$ el sistema estricto tiene infinitas soluciones enteras, mientras que para todo $Q \ge 0$ es vac\'io (y su versi\'on no estricta s\'olo admite las soluciones degeneradas del Paso~3).
+
+\section*{Paso 7. Contexto en la Secci\'on~8.10 y comparaci\'on con las ramas hermanas}
+
+En \texttt{FORMAL\_N3/AuditoriaSeccion8\_10.lean}, el Teorema~\#589 es la primera pieza de la tr\'iada de cierre de Posici\'on~I con $(\varepsilon_p, \omega_p) = (-1, +1)$:
+\begin{itemize}
+\item \textbf{Rama $(-1, +1)$ (Teorema \#589):} $F < Q, Q^2 < W, W^2 < FQ, 1 < Q \Rightarrow \texttt{False}$, cerrada en una l\'inea por $Q^4 < Q^2$ y reforzada aqu\'i a $0 \le Q$ con brecha m\'inima $23$.
+\item \textbf{Rama $(+1, -1)$ (\texttt{cierre\_posI\_pm\_mp\_c1}):} $F^2 < Q, Q^2 < FW, W < 9Q, 25 \le F \Rightarrow \texttt{False}$, cerrada reduciendo a $F < 9$.
+\item \textbf{Rama $(-1, -1)$ (\texttt{cierre\_posI\_mm\_mp\_c1}):} $F^2 < QW, Q^2 < FW, W^2 < FQ$ ($Q, W > 0$) $\Rightarrow \texttt{False}$, cerrada multiplicando las tres desigualdades hasta $(FQW)^2 < (FQW)^2$.
+\end{itemize}
+De las tres, el Teorema~\#589 presenta la obstrucci\'on de grado m\'as alto (cu\'artica en $Q$) y la dependencia m\'as fina respecto al signo de $Q$.
+
+\section*{Paso 8. Correspondencia formal en Lean~4.36.0 y alcance honesto}
+
+Los m\'odulos \texttt{Teorema589CierrePosIMpMp.lean} y \texttt{Teorema589CierrePosIMpMpVerificado.lean} compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.8cm}|p{5.7cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{cierre\_posI\_mp\_mp\_c1} & Teorema \#589: incompatibilidad bajo $1 < Q$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{refuerzo\_Q\_no\_negativo\_589} & Refuerzo \'optimo a $0 \le Q$ (incluye $Q = 0, 1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{caracterizacion\_no\_\allowbreak estricta\_589} & Clasificaci\'on completa del sistema $\le$ con $0 \le Q$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{certificado\_brecha\_\allowbreak cuartica\_589} & $Q^4 - Q^2 \ge 12$ y $W^2 - FQ \ge Q^4 + Q^2 + Q + 1 \ge 23$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{necesidad\_cuatro\_\allowbreak hipotesis\_589} & Independencia de las $4$ hip\'otesis (4 testigos) & \texttt{[propext]} \\
+\texttt{teorema\_maestro\_589\_\allowbreak posI\_mp\_mp\_c1} & S\'intesis maestra del Logro \#37 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+Se reitera que este cierre cubre incondicionalmente la rama Posici\'on~I $(-1, +1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ del r\'egimen $c = 1$, sin resolver por s\'i solo las dem\'as ramas de Posici\'on~I, $c \ge 2$, el cierre global de $N_3$ ni $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

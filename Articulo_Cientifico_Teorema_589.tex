@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{4em}
+\sloppy
+
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposici\'on}
+
+\title{\textbf{Cierre incondicional de Posici\'on~I $(-1, +1)$ en $c = 1$: obstrucci\'on cu\'artica $Q^4 < Q^2$, refuerzo \'optimo a $0 \le Q$ y brecha m\'inima $W^2 - FQ \ge 23$}\\[4pt]
+\large Teorema \#589 del \'Indice Maestro de MILO (\texttt{cierre\_posI\_mp\_mp\_c1}, Secci\'on 8.10)}
+
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+
+\date{16 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el programa MILO para el problema del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$, $+z^2 > 0$, ocho sumas m\'agicas y primitividad), se demuestra y certifica formalmente en Lean~4.36.0 + Mathlib el Teorema~\#589 (\texttt{cierre\_posI\_mp\_mp\_c1}, Secci\'on~8.10): las desigualdades enteras $F < Q$, $Q^2 < W$, $W^2 < FQ$ y $1 < Q$ de la Posici\'on~I $(-1, +1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ en r\'egimen $c = 1$ son incompatibles. Adem\'as se prueban cuatro motores estructurales: el refuerzo \'optimo del umbral $1 < Q$ a $0 \le Q$ (con soluci\'on exacta $(-10, -1, 2)$ en $Q = -1$); la clasificaci\'on completa del sistema no estricto $F \le Q$, $Q^2 \le W$, $W^2 \le FQ$, $0 \le Q$; el certificado polin\'omico de brecha cu\'artica $W^2 - FQ \ge Q^4 + Q^2 + Q + 1 \ge 23$; y cuatro testigos enteros m\'inimos que prueban la independencia estricta de las cuatro hip\'otesis.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3 \times 3$, Posici\'on~I, r\'egimen $c = 1$, obstrucci\'on cu\'artica, independencia de hip\'otesis, verificaci\'on formal en Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema cl\'asico del cuadrado m\'agico $3 \times 3$ de cuadrados estrictamente positivos ($9/9$) busca nueve enteros positivos distintos $z_1,\dots,z_9 \in \mathbb{Z}_{>0}$ tales que $+z_j^2 > 0$ formen una matriz $3 \times 3$ primitiva con ocho sumas m\'agicas iguales a $3E$, dentro de la l\'inea de Bremner~\cite{bremner}, Cain~\cite{cain}, Rome--Yamagishi~\cite{romeyamagishi} y Auel--Singer~\cite{auelsinger}.
+
+En \textbf{MILO}, con $N_1$ y $N_2$ cerrados, la Secci\'on~8.10 (\texttt{AuditoriaSeccion8\_10.lean}) analiza dentro de $N_3$ ($\omega(E) = 3$) el cierre de las configuraciones de signos de la \emph{Posici\'on~I} en el r\'egimen $c = 1$. Al asignar los signos $(\varepsilon_p, \omega_p) = (-1, +1)$ en la rama $(-1, +1)$, las tres relaciones de magnitud entre los par\'ametros enteros $F, Q, W$ producen el sistema acoplado $F < Q$, $Q^2 < W$, $W^2 < F Q$ junto con $1 < Q$. El Teorema~\#589 demuestra que este sistema es vac\'io de manera puramente algebraica y sin b\'usqueda finita.
+
+\begin{theorem}[Teorema \#589 de MILO, \texttt{cierre\_posI\_mp\_mp\_c1}, y refuerzo \'optimo]\label{thm:589}
+Para cualesquiera enteros $F, Q, W \in \mathbb{Z}$:
+\begin{enumerate}
+\item (\textbf{Teorema \#589}) Si $F < Q$, $Q^2 < W$, $W^2 < FQ$ y $1 < Q$, se obtiene una contradicci\'on (\texttt{False}).
+\item (\textbf{Refuerzo \'optimo a $0 \le Q$}) La misma incompatibilidad vale bajo la hip\'otesis m\'as d\'ebil $0 \le Q$ (incluyendo $Q = 0$ y $Q = 1$).
+\item (\textbf{Clasificaci\'on no estricta}) Si $F \le Q$, $Q^2 \le W$, $W^2 \le FQ$ y $0 \le Q$, entonces necesariamente $(Q = 0 \land W = 0)$ o $(Q = 1 \land F = 1 \land W = 1)$.
+\end{enumerate}
+\end{theorem}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\ref{thm:589} cierra incondicionalmente la rama Posici\'on~I $(-1, +1)$ con $(\varepsilon_p, \omega_p) = (-1, +1)$ del r\'egimen $c = 1$ en la Secci\'on~8.10. Este resultado \textbf{no} cierra por s\'i solo las dem\'as ramas de signos de Posici\'on~I (como $(+1, -1)$ o $(-1, -1)$, tratadas en teoremas hermanos), ni los reg\'imenes $c \ge 2$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Obstrucci\'on cu\'artica, brecha m\'inima $23$ y clasificaci\'on no estricta}
+
+El motor de la demostraci\'on es la cadena de monoton\'ia cuadr\'atica para $Q > 1$:
+\[
+Q^4 = (Q^2)^2 < W^2 < F \cdot Q < Q \cdot Q = Q^2,
+\]
+en contradicci\'on directa con la identidad polin\'omica positiva
+\[
+Q^4 - Q^2 = Q^2 (Q - 1)(Q + 1) \ge 4 \cdot 1 \cdot 3 = 12 \qquad (\forall Q \ge 2).
+\]
+
+\begin{proposition}[Certificado de brecha cu\'artica positiva]\label{prop:gap}
+Para cualesquiera $F, Q, W \in \mathbb{Z}$ con $F < Q$, $Q^2 < W$ y $1 < Q$, se cumple la cota cuantitativa exacta
+\[
+W^2 - F \cdot Q \ge Q^4 + Q^2 + Q + 1 \ge 23.
+\]
+\end{proposition}
+
+En efecto, sobre los enteros, las desigualdades estrictas equivalen a $F \le Q - 1$ y $W \ge Q^2 + 1$. Por tanto $W^2 \ge (Q^2 + 1)^2 = Q^4 + 2Q^2 + 1$ y $FQ \le (Q - 1)Q = Q^2 - Q$, cuya diferencia arroja $W^2 - FQ \ge Q^4 + Q^2 + Q + 1$. La cota $23$ es estrictamente \'optima y se alcanza en el punto extremo $(F, Q, W) = (1, 2, 5)$ ($5^2 - 1 \cdot 2 = 25 - 2 = 23$).
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$Q$ & $F_{\max} = Q - 1$ & $W_{\min} = Q^2 + 1$ & $Q^4 - Q^2$ & Brecha m\'inima $Q^4 + Q^2 + Q + 1$ & $W_{\min}^2 - F_{\max} Q$ \\
+\hline
+$2$ & $1$ & $5$ & $12$ & $23$ & $25 - 2 = 23$ \\
+$3$ & $2$ & $10$ & $72$ & $94$ & $100 - 6 = 94$ \\
+$4$ & $3$ & $17$ & $240$ & $277$ & $289 - 12 = 277$ \\
+$5$ & $4$ & $26$ & $600$ & $656$ & $676 - 20 = 656$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Al extender el rango a $0 \le Q$, los dos casos de frontera $Q = 0$ (donde $W^2 < 0$, imposible) y $Q = 1$ (donde $F \le 0$, luego $W^2 < F \le 0$, imposible) cierran igualmente el sistema estricto; y en el caso no estricto ($\le$), esos dos valores producen las \'unicas soluciones degeneradas $(Q = 0, W = 0)$ y $(Q = 1, F = 1, W = 1)$.
+
+\subsection*{Asimetr\'ia de fase entre $Q \ge 0$ y $Q \le -1$}
+
+La hip\'otesis de signo $0 \le Q$ separa dos reg\'imenes diof\'anticos radicalmente distintos. Mientras que en el semieje $Q \ge 0$ el sistema estricto es vac\'io y la brecha crece cu\'articamente como $Q^4 + Q^2 + Q + 1$, en el semieje negativo $Q \le -1$ el producto $FQ$ se vuelve positivo para $F < 0$ y domina arbitrariamente a $W^2$. En efecto, fijados cualesquiera enteros $Q \le -1$ y $W \ge Q^2 + 1$, si se elige $F = -(W^2 + 1)$ se tiene de inmediato:
+\[
+F = -(W^2 + 1) \le -(Q^4 + 2Q^2 + 2) < Q,\qquad Q^2 < W,\qquad F \cdot Q = (W^2 + 1)(-Q) \ge W^2 + 1 > W^2.
+\]
+En particular, para cada $Q \le -1$ existen infinitas ternas enteras soluciones del sistema $\{F < Q,\; Q^2 < W,\; W^2 < FQ\}$. Por tanto, $Q = 0$ constituye una frontera exacta e insalvable de incompatibilidad entera.
+
+\section{Independencia estricta de las cuatro hip\'otesis y ubicaci\'on en Secci\'on 8.10}
+
+Cuatro testigos enteros m\'inimos demuestran formalmente que ninguna de las cuatro hip\'otesis del Teorema~\#589 es redundante:
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+Hip\'otesis omitida & Testigo $(F, Q, W)$ & $F < Q$ & $Q^2 < W$ & $W^2 < F Q$ & $1 < Q$ \\
+\hline
+Omitir $1 < Q$ (y $0 \le Q$) & $(-10, -1, 2)$ & $-10 < -1$ (\checkmark) & $1 < 2$ (\checkmark) & $4 < 10$ (\checkmark) & Falla \\
+Omitir $F < Q$ & $(13, 2, 5)$ & Falla & $4 < 5$ (\checkmark) & $25 < 26$ (\checkmark) & $1 < 2$ (\checkmark) \\
+Omitir $Q^2 < W$ & $(2, 3, 2)$ & $2 < 3$ (\checkmark) & Falla & $4 < 6$ (\checkmark) & $1 < 3$ (\checkmark) \\
+Omitir $W^2 < F Q$ & $(1, 2, 5)$ & $1 < 2$ (\checkmark) & $4 < 5$ (\checkmark) & Falla & $1 < 2$ (\checkmark) \\
+\hline
+\end{tabular}
+\end{center}
+
+En particular, el primer testigo $(-10, -1, 2)$ confirma que el refuerzo $0 \le Q$ del Teorema~\ref{thm:589} no puede extenderse a $Q = -1$, y el cuarto testigo $(1, 2, 5)$ realiza simult\'aneamente la cota \'optima $W^2 - FQ = 23$ de la Proposici\'on~\ref{prop:gap}.
+
+Dentro de \texttt{FORMAL\_N3/AuditoriaSeccion8\_10.lean}, el Teorema~\#589 integra la tr\'iada de cierres de Posici\'on~I con $(\varepsilon_p, \omega_p) = (-1, +1)$ en r\'egimen $c = 1$:
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Rama Posici\'on~I} & \textbf{Sistema de cotas} & \textbf{Obstrucci\'on} & \textbf{Umbral} \\
+\hline
+$(-1, +1)$ (Teor.\ \#589) & $F < Q,\; Q^2 < W,\; W^2 < FQ$ & Cu\'artica: $Q^4 < Q^2$ & $1 < Q$ (ref.\ $0 \le Q$) \\
+$(+1, -1)$ (\texttt{pm\_mp\_c1}) & $F^2 < Q,\; Q^2 < FW,\; W < 9Q$ & Reducci\'on lineal: $F < 9$ & $25 \le F$ \\
+$(-1, -1)$ (\texttt{mm\_mp\_c1}) & $F^2 < QW,\; Q^2 < FW,\; W^2 < FQ$ & Sim\'etrica: $(FQW)^2 < (FQW)^2$ & $0 < Q,\; 0 < W$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Entre las tres ramas, el Teorema~\#589 exhibe la obstrucci\'on de mayor grado en un \'unico par\'ametro ($Q^4$ frente a $Q^2$) y admite el refuerzo no negativo m\'as fino junto con la clasificaci\'on completa de su frontera no estricta.
+
+\section{Verificaci\'on formal en Lean~4.36.0 + Mathlib}
+
+Los m\'odulos \texttt{Teorema589CierrePosIMpMp.lean} (extracto puro) y \texttt{Teorema589CierrePosIMpMpVerificado.lean} se compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{lean -j 1}) con \texttt{EXIT\_CODE\_PURO = 0}, \texttt{EXIT\_CODE\_VERIFICADO = 0}, \texttt{0} errores, \texttt{0} advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide} y \texttt{LEAN\_ACTIVOS = 0}.
+
+\begin{quote}
+\small\texttt{export LEAN\_NUM\_THREADS=1}\\
+\texttt{lake build Teorema589CierrePosIMpMp}\\
+\texttt{lake build Teorema589CierrePosIMpMpVerificado}
+\end{quote}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{4.8cm}|p{5.7cm}|p{4.5cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\texttt{\#print axioms})} \\
+\hline
+\texttt{cierre\_posI\_mp\_mp\_c1} & Teorema \#589: incompatibilidad bajo $1 < Q$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{refuerzo\_Q\_no\_negativo\_589} & Refuerzo \'optimo a $0 \le Q$ (incluye $Q = 0, 1$) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{caracterizacion\_no\_\allowbreak estricta\_589} & Clasificaci\'on completa del sistema $\le$ con $0 \le Q$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{certificado\_brecha\_\allowbreak cuartica\_589} & $Q^4 - Q^2 \ge 12$ y $W^2 - FQ \ge Q^4 + Q^2 + Q + 1 \ge 23$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{necesidad\_cuatro\_\allowbreak hipotesis\_589} & Independencia de las $4$ hip\'otesis (4 testigos) & \texttt{[propext]} \\
+\texttt{teorema\_maestro\_589\_\allowbreak posI\_mp\_mp\_c1} & S\'intesis maestra del Logro \#37 & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} R.~Cain, \emph{Magic squares of squares}, documento de s\'intesis y tabulaci\'on diof\'antica.
+\bibitem{romeyamagishi} N.~Rome y S.~Yamagishi, \emph{On the magic square of squares problem}, prepublicaci\'on aritm\'etica sobre puntos racionales en intersecciones de cu\'adricas.
+\bibitem{auelsinger} A.~Auel y A.~Singer, \emph{Geometry of magic squares of squares}, an\'alisis geom\'etrico-aritm\'etico de configuraciones $3 \times 3$.
+\bibitem{milo_fuente} G.~A.~Rojas Avil\'es (MILO), \texttt{FORMAL\_N3/AuditoriaSeccion8\_10.lean}, l\'ineas 11--35 (Teorema \#589).
+\bibitem{dem_completa} G.~A.~Rojas Avil\'es (MILO), \emph{Demostraci\'on Completa del Teorema \#589 (\texttt{cierre\_posI\_mp\_mp\_c1})}, documento adjunto en este paquete.
+\end{thebibliography}
+
+\end{document}
