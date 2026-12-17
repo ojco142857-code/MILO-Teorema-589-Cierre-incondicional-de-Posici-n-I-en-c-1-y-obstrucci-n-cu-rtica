@@ -1,0 +1,2 @@
+# MILO-Teorema-589-Cierre-incondicional-de-Posici-n-I-en-c-1-y-obstrucci-n-cu-rtica
+El Teorema 589 demuestra el cierre incondicional de Posición I (-1,+1) en c=1 mediante la obstrucción cuártica Q⁴ &lt; Q², el refuerzo óptimo a Q ≥ 0, la clasificación del sistema no estricto, la brecha mínima W² − FQ ≥ 23 para Q > 1 y la independencia de las hipótesis. Verificación formal en Lean 4.36.0 y Mathlib.
